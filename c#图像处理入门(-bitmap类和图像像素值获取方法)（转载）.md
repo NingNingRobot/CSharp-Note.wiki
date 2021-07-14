@@ -73,7 +73,7 @@ fromstream(stream stream, bool useembeddedcolormanagement, bool validateimagedat
 
         `privateBitmap srcBitmap = null;
 
-          privateBitmap showBitmap = null;
+         privateBitmap showBitmap = null;
 
         //打开文件
 
@@ -99,9 +99,7 @@ fromstream(stream stream, bool useembeddedcolormanagement, bool validateimagedat
 
                 this.AutoScroll = true;
 
-                this.AutoScrollMinSize =
-
-newSize((int)(showBitmap.Width), (int)(showBitmap.Height));
+                this.AutoScrollMinSize = newSize((int)(showBitmap.Width), (int)(showBitmap.Height));
 
                 this.Invalidate();
 
@@ -121,9 +119,7 @@ newSize((int)(showBitmap.Width), (int)(showBitmap.Height));
 
                 SaveFileDialog saveFileDialog = newSaveFileDialog();
 
-                saveFileDialog.Filter =
-
-@"Bitmap文件(*.bmp)|*.bmp|Jpeg文件(*.jpg)|*.jpg|所有合适文件(*.bmp,*.jpg)|*.bmp;*.jpg";
+                saveFileDialog.Filter = @"Bitmap文件(*.bmp)|*.bmp|Jpeg文件(*.jpg)|*.jpg|所有合适文件(*.bmp,*.jpg)|*.bmp;*.jpg";
 
                 saveFileDialog.FilterIndex = 3;
 
@@ -213,7 +209,7 @@ Morgan Skinner提供了很好的“Octree“ 算法代码，大家可以下载�
 
 　　使用OctreeQuantizer很方便：
 
-　System.Drawing.Bitmap b = new System.Drawing.Bitmap(“c://original_image.gif“);
+　`System.Drawing.Bitmap b = new System.Drawing.Bitmap(“c://original_image.gif“);
 
 　System.Drawing.Image thmbnail = b.GetThumbnailImage(100,75,null,new IntPtr());
 
@@ -235,15 +231,13 @@ Morgan Skinner提供了很好的“Octree“ 算法代码，大家可以下载�
 
 　　 quantized.Save(“c://thumnail.gif“, System.Drawing.Imaging.ImageFormat.Gif);
 
-}
+}`
 
 你可以点击这里下载类的文件(项目文件),根据我的试用,只需要两个类文件(OctreeQuantizer.cs,Quantizer.cs)即可运行,将这两个类文件的namespace改成你项目的名称就行,还有,需要在不安全编译的方式下编译,右击项目名称,在生成选项卡里选择"允许不安全代码"即可
 
- 
 
- 
 
-    //窗口重绘,在窗体上显示图像,重载Paint
+    `//窗口重绘,在窗体上显示图像,重载Paint
 
         privatevoid frmMain_Paint(object sender, System.Windows.Forms.PaintEventArgs e)
 
@@ -275,13 +269,13 @@ Morgan Skinner提供了很好的“Octree“ 算法代码，大家可以下载�
 
             this.Invalidate();
 
-        }
+        }`
 
 二.   提取像素法
 
       这种方法简单易懂,但相当耗时,完全不可取.
 
-publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
+`publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
 
         {
 
@@ -312,11 +306,12 @@ publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
             return srcBitmap ;
 
         }
-
+`
 三.   内存法
 
 这是比较常用的方法
 
+`
 publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
 
         {
@@ -379,9 +374,7 @@ publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
 
                     byte temp = (byte)(srcValues[i * srcBmData.Stride + k + 2] * .299
 
-                         + srcValues[i * srcBmData.Stride + k + 1] * .587
-
-+ srcValues[i * srcBmData.Stride + k] * .114);
+                         + srcValues[i * srcBmData.Stride + k + 1] * .587 + srcValues[i * srcBmData.Stride + k] * .114);
 
                     dstValues[i * dstBmData.Stride + j] = temp;
 
@@ -398,12 +391,13 @@ publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
             return dstBitmap; 
 
         } 
+`
 
 四  指针法
 
 C/C++的习惯,不是C#的特点
 
-publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
+`publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
 
         {
 
@@ -475,13 +469,13 @@ publicstaticBitmap RGB2Gray(Bitmap srcBitmap)
 
             return dstBitmap; 
 
-        }
+        }`
 
 五.   矩阵法
 
 并不是什么新方法,只是将图像数据分做R,G,B三个矩阵(二维数组)存储,类似MATLAB的习惯.
 
-       publicstaticbool GetRGB(Bitmap Source, outint[,] R, outint[,] G, outint[,] B)
+       `publicstaticbool GetRGB(Bitmap Source, outint[,] R, outint[,] G, outint[,] B)
 
         {
 
@@ -778,7 +772,7 @@ System.Drawing.Imaging.ImageLockMode.ReadWrite, System.Drawing.Imaging.PixelForm
               srcImg.Palette = cp;
 
          }
-
+`
  
 
 C#数字图像处理的3种典型方法(精简版)
@@ -789,7 +783,7 @@ C#数字图像处理有3种典型方法：提取像素法、内存法、指针�
 
 (1) 像素提取法
 
-if (curBitmap != null)
+`if (curBitmap != null)
 
 {
 
@@ -815,10 +809,11 @@ if (curBitmap != null)
 
       }
 
-}
+}`
 
 (2) 内存法
 
+`
 if (curBitmap != null)
 
 {
@@ -854,9 +849,11 @@ if (curBitmap != null)
       curBitmap.UnlockBits(data);
 
 }
+`
 
 (3) 指针法
 
+`
 if (curBitmap != null)
 
 {
@@ -908,6 +905,7 @@ if (curBitmap != null)
       curBitmap.UnlockBits(data);
 
          }
+`
 
 在以上3种方法中，提取像素法能直观的展示图像处理过程，可读性很好，但效率最低，并不适合做图像处理方面的工程应用；内存法把图像直接复制到内存中，直接对内存中的数据进行处理，速度明显提高，程序难度也不大；指针法直接应用指针来对图像进行处理，所以速度最快。
 
@@ -920,7 +918,9 @@ if (curBitmap != null)
  
 
 一、生成图片并实现颜色渐变效果
-    Response.Clear();
+   `
+
+ Response.Clear();
     Bitmap imgOutput = new Bitmap(100, 50);
     Graphics gic = Graphics.FromImage(imgOutput);
 
@@ -939,9 +939,11 @@ Color.FromArgb(255,255,255,255)),0,0,100,50);
     gic.Dispose();
     imgOutput.Dispose();
     Response.End();
+`
 
 二、对图片进行反转
-    System.Drawing.Image drawimage = System.Drawing.Image.FromFile(photopath);//photopath表示图片的物理地址
+    `
+System.Drawing.Image drawimage = System.Drawing.Image.FromFile(photopath);//photopath表示图片的物理地址
     drawimage.RotateFlip(RotateFlipType.Rotate270FlipNone);
     if(File.Exists(photopath))
     {
@@ -950,13 +952,16 @@ Color.FromArgb(255,255,255,255)),0,0,100,50);
     }
     drawimage.Save(photopath,System.Drawing.Imaging.ImageFormat.Jpeg);
     drawimage.Dispose();
+`
 
 三、对图片进行缩放
-    System.Drawing.Image drawimage = System.Drawing.Image.FromFile(photopath);
+    `
+System.Drawing.Image drawimage = System.Drawing.Image.FromFile(photopath);
     Bitmap imgOutput = new Bitmap(drawimage,60,30);
     imgOutput.Save(newphotppath, System.Drawing.Imaging.ImageFormat.Jpeg);
     imgOutput.Dispose();  
     Response.End();
+`
 
 其他还有一些画线、画矩形、画圆等的函数和方法都可以在System.Drawing中找到；
 
@@ -972,7 +977,7 @@ Invert（）、Gray（）、Brightness（）等三个函数均包含在Filters�
 
 Invert（）函数的算法如下：
 
-public static bool Invert(Bitmap b)
+`public static bool Invert(Bitmap b)
 
  {
 
@@ -1018,7 +1023,7 @@ public static bool Invert(Bitmap b)
 
  return true;
 
- }
+ }`
 
 该函数以及后面的函数的参数都是Bitmap类型的，它们传值的对象就是程序中所打开的图像文件了。该函数中的BitmapData类型的bmData包含了图像文件的内部信息，bmData的Stride属性指明了一条线的宽度，而它的Scan0属性则是指向图像内部信息的指针。本函数完成的功能是图像颜色的翻转，实现的方法即用255减去图像中的每个象素点的值，并将所得值设置为原象素点处的值，对每个象素点进行如此的操作，只到整幅图像都处理完毕。函数中的unsafe代码块是整个函数的主体部分，首先我们取得图像内部数据的指针，然后设置好偏移量，同时设置nWidth为b.Width*3，因为每个象素点包含了三种颜色成分，对每个象素点进行处理时便要进行三次处理。接下来运用两个嵌套的for循环完成对每个象素点的处理，处理的核心便是一句：p[0] = (byte)(255-p[0]);。在unsafe代码块后，便可运用b.UnlockBits(bmData)进行图像资源的释放。函数执行成功，最后返回true值。注：由于是要编译不安全代码，所以得将项目属性页中的"允许不安全代码块"属性设置为true，
 
@@ -1026,6 +1031,7 @@ public static bool Invert(Bitmap b)
 
 Gray（）函数的算法如下：
 
+`
 public static bool Gray(Bitmap b)
 
  {
@@ -1079,6 +1085,7 @@ public static bool Gray(Bitmap b)
  return true;
 
  }
+`
 
 　　本函数完成的功能是对图像进行灰度处理，我们的基本想法可是将每个象素点的三种颜色成分的值取平均值。然而由于人眼的敏感性，这样完全取平均值的做法的效果并不好，所以在程序中我取了三个效果最好的参数：.299，.587，.114。不过在这里要向读者指明的是，在GDI+中图像存储的格式是BGR而非RGB，即其顺序为：Blue、Green、Red。所以在for循环内部一定要设置好red、green、blue等变量的值，切不可颠倒。函数执行成功后，同样返回true值。
 
@@ -1086,6 +1093,7 @@ public static bool Gray(Bitmap b)
 
 Brightness（）函数的算法如下：
 
+`
 public static bool Brightness(Bitmap b, int nBrightness)
 
  {
@@ -1147,6 +1155,7 @@ public static bool Brightness(Bitmap b, int nBrightness)
   return true;
 
  }
+`
 
 　　本函数完成的功能是对图像进行增亮处理，它比上面两个函数多了一个增亮参数－nBrightness，该参数由用户输入，范围为－255～255。在取得了增亮参数后，函数的unsafe代码部分对每个象素点的不同颜色成分进行逐个处理，即在原来值的基础上加上一个增亮参数以获得新的值。同时代码中还有一个防止成分值越界的操作，因为RGB成分值的范围为0～255，一旦超过了这个范围就要重新设置。函数最后执行成功后，同样得返回true值。
 
@@ -1167,7 +1176,8 @@ public static bool Brightness(Bitmap b, int nBrightness)
 image与byte数组的转换
 image to byte[]
 
-  MemoryStream ms=new MemoryStream();
+ `
+ MemoryStream ms=new MemoryStream();
    byte[] imagedata=null;
    pictureBox1.Image.Save(ms,System.Drawing.Imaging.ImageFormat.Gif );
    imagedata=ms.GetBuffer ();
@@ -1177,3 +1187,4 @@ byte[] to image
   ms = New IO.MemoryStream(by)
   img = Drawing.Image.FromStream(ms)
  
+`
